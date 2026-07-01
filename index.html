@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculette Mauricette : Calculez Vos Heures Facilement</title>
+<meta name="description" content="Calculez vos heures de travail et heures supplémentaires en quelques secondes avec la calculette Mauricette, simple et gratuite.">
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy-dark: #14263F;
+    --amber: #E8963C;
+    --cream: #FAF7F2;
+    --text: #2A2A2A;
+    --border: #E4DCC8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .hero {
+    background: var(--navy);
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    color: #FFFFFF;
+    font-size: 2rem;
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+
+  .hero p {
+    color: #D9E2EC;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+
+  .hero-rule {
+    width: 64px;
+    height: 4px;
+    background: var(--amber);
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    color: var(--navy-dark);
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  a {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(232,150,60,0.4);
+  }
+
+  a:hover {
+    text-decoration-color: var(--amber);
+  }
+
+  .callout {
+    background: #FFFFFF;
+    border-left: 4px solid var(--amber);
+    padding: 18px 20px;
+    margin: 24px 0;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .callout p {
+    margin: 0;
+  }
+
+  .callout strong {
+    color: var(--navy);
+  }
+
+  ul {
+    padding-left: 22px;
+    margin: 0 0 16px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #FFFFFF;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  details {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+
+  summary {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    font-size: 1.02rem;
+  }
+
+  details p {
+    margin-top: 12px;
+    margin-bottom: 0;
+  }
+
+  .cta-box {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 32px 24px;
+    border-radius: 8px;
+    margin: 40px 0;
+  }
+
+  .cta-box h2 {
+    color: #FFFFFF;
+    border-bottom: none;
+    margin-top: 0;
+  }
+
+  .cta-box a {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--navy-dark);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding: 40px 18px 36px;
+    }
+    .hero h1 {
+      font-size: 1.5rem;
+    }
+    main {
+      padding: 28px 18px 60px;
+    }
+    body {
+      font-size: 16px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-top: 36px;
+    }
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+    th {
+      display: none;
+    }
+    td {
+      border-bottom: none;
+      padding: 6px 14px;
+    }
+    tr {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Calculette Mauricette : Calculez Facilement Vos Heures de Travail</h1>
+  <p>Le guide complet pour calculer vos heures, vos heures supplémentaires et votre salaire sans erreur.</p>
+  <div class="hero-rule"></div>
+</header>
+
+<main>
+
+  <p>Vous cherchez un moyen simple de calculer vos heures de travail ? Vous n'êtes pas seul. Chaque mois, des milliers de salariés français vérifient leurs heures avant de recevoir leur bulletin de paie. La calculette Mauricette répond exactement à ce besoin. Cet outil gratuit calcule vos heures travaillées, vos heures supplémentaires et votre salaire en quelques secondes.</p>
+
+  <p>Que vous soyez salarié, freelance ou responsable RH, ce guide vous montre comment fonctionne le calcul des heures en France. Vous découvrirez aussi les règles légales à connaître pour éviter les erreurs les plus fréquentes.</p>
+
+  <h2>Qu'est-ce que la Calculette Mauricette ?</h2>
+
+  <p>La calculette Mauricette est un outil en ligne gratuit. Elle additionne vos heures de travail à partir de votre heure de début et de fin. Elle convertit aussi le format horaire en décimal, ce qui facilite le calcul du salaire.</p>
+
+  <p>L'outil détecte automatiquement vos heures supplémentaires selon le seuil légal de 35 heures. Il prend en compte les pauses, les horaires de nuit et le passage de minuit. Vous obtenez un résultat clair sans formule complexe.</p>
+
+  <div class="callout">
+    <p><strong>À retenir :</strong> la calculette Mauricette ne remplace pas votre fiche de paie officielle. Elle vous aide simplement à vérifier vos heures avant de la recevoir.</p>
+  </div>
+
+  <h2>Comment Calculer Vos Heures de Travail Manuellement</h2>
+
+  <p>Avant d'utiliser un outil, il est utile de comprendre la méthode de calcul. Le principe reste simple une fois les bases posées. Voici les trois étapes essentielles.</p>
+
+  <h3>Convertir les Minutes en Format Décimal</h3>
+
+  <p>Les minutes ne se calculent pas comme les euros. Une heure contient 60 minutes, pas 100. Pour convertir des minutes en décimal, divisez le nombre de minutes par 60.</p>
+
+  <p>Par exemple, 30 minutes deviennent 0,5 heure. Et 15 minutes deviennent 0,25 heure. Cette conversion est indispensable pour calculer un salaire précis.</p>
+
+  <h3>Additionner Vos Heures sur une Journée</h3>
+
+  <p>Notez votre heure d'arrivée et votre heure de départ. Soustrayez ensuite le temps de pause déjeuner. Le résultat correspond à vos heures réellement travaillées dans la journée.</p>
+
+  <h3>Total Hebdomadaire et Mensuel</h3>
+
+  <p>Additionnez vos totaux journaliers pour obtenir votre total hebdomadaire. Multipliez ensuite par le nombre de semaines pour estimer votre total mensuel. C'est ce chiffre que votre employeur compare à votre contrat.</p>
+
+  <h2>Les Heures Supplémentaires Expliquées Simplement</h2>
+
+  <p>Les heures supplémentaires représentent souvent la partie la plus mal comprise du bulletin de paie. Pourtant, les règles sont précises et fixées par le Code du travail. Voici ce que vous devez savoir.</p>
+
+  <h3>Le Seuil Légal de 35 Heures par Semaine</h3>
+
+  <p>En France, la durée légale du travail est fixée à 35 heures par semaine. Toute heure travaillée au-delà de ce seuil devient une heure supplémentaire. Ce seuil s'applique à la majorité des salariés à temps plein.</p>
+
+  <h3>Les Taux de Majoration</h3>
+
+  <p>Les heures supplémentaires sont mieux payées que les heures normales. Les huit premières heures supplémentaires sont majorées de 25 pour cent. Les heures suivantes sont majorées de 50 pour cent, sauf accord collectif différent.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type d'heure</th>
+        <th>Majoration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Type d'heure">De la 36e à la 43e heure</td>
+        <td data-label="Majoration">25 pour cent</td>
+      </tr>
+      <tr>
+        <td data-label="Type d'heure">À partir de la 44e heure</td>
+        <td data-label="Majoration">50 pour cent</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Heures Supplémentaires vs Heures Complémentaires</h3>
+
+  <p>Ces deux notions sont souvent confondues. Les heures supplémentaires concernent les salariés à temps plein. Les heures complémentaires concernent les salariés à temps partiel qui dépassent leur contrat sans atteindre 35 heures.</p>
+
+  <h2>Travail de Nuit : Ce Que Dit la Loi</h2>
+
+  <p>Le travail de nuit est encadré par des règles spécifiques. Il désigne généralement les heures travaillées entre 21 heures et 6 heures du matin. Un accord d'entreprise peut définir une plage horaire légèrement différente.</p>
+
+  <p>Les salariés de nuit bénéficient souvent d'une majoration de salaire ou de repos compensateur. Le taux exact dépend de votre convention collective. La calculette Mauricette gère automatiquement le passage de minuit dans ses calculs.</p>
+
+  <h2>Travail du Dimanche et Jours Fériés</h2>
+
+  <p>Le travail du dimanche reste une exception en droit français. Il est autorisé dans certains secteurs comme le commerce, l'hôtellerie et la restauration. Une majoration de salaire est généralement prévue pour compenser ce travail.</p>
+
+  <p>Les jours fériés suivent des règles différentes. Le 1er mai est le seul jour férié obligatoirement chômé et payé pour tous. Pour les autres jours fériés, votre convention collective précise vos droits.</p>
+
+  <h2>Pourquoi Vérifier Votre Bulletin de Paie Chaque Mois</h2>
+
+  <p>Les erreurs de paie sont plus fréquentes qu'on ne le pense. Une mauvaise conversion d'heures ou un oubli de majoration peut vous faire perdre de l'argent. Vérifier votre bulletin chaque mois vous protège de ces erreurs.</p>
+
+  <p>Comparez toujours le nombre d'heures indiqué sur votre fiche de paie avec votre propre calcul. En cas d'écart, contactez votre service RH rapidement. Plus vous signalez tôt une erreur, plus elle est facile à corriger.</p>
+
+  <h2>À Qui S'Adresse la Calculette Mauricette ?</h2>
+
+  <ul>
+    <li><strong>Salariés :</strong> pour vérifier leurs heures avant la paie et repérer les erreurs.</li>
+    <li><strong>Freelances et auto-entrepreneurs :</strong> pour facturer leurs clients à l'heure sans erreur.</li>
+    <li><strong>Responsables RH :</strong> pour contrôler rapidement les feuilles de temps d'une équipe.</li>
+    <li><strong>Salariés en horaires de nuit :</strong> pour calculer un temps de travail qui traverse minuit.</li>
+  </ul>
+
+  <h2>Les Erreurs les Plus Fréquentes dans le Calcul des Heures</h2>
+
+  <p>La première erreur consiste à traiter les minutes comme des centièmes d'heure. Trente minutes ne valent pas 0,30 heure, mais 0,5 heure. Cette confusion fausse tout le calcul du salaire.</p>
+
+  <p>La deuxième erreur concerne l'oubli des pauses. Une pause déjeuner non déduite gonfle artificiellement le total d'heures travaillées. La troisième erreur touche le passage de minuit, souvent mal calculé lors d'un horaire de nuit.</p>
+
+  <h2>Comment Utiliser la Calculette Mauricette en Ligne</h2>
+
+  <p>L'utilisation de l'outil ne demande aucune compétence technique. Entrez simplement votre heure de début et votre heure de fin. Ajoutez la durée de votre pause si nécessaire.</p>
+
+  <p>Pour utiliser cette <a href="https://mauricettecalcul.fr/">calculatrice d'heure</a>, il suffit de renseigner vos horaires de travail. L'outil affiche immédiatement votre total en heures et en format décimal. Il signale aussi vos heures supplémentaires selon le seuil légal.</p>
+
+  <div class="cta-box">
+    <h2>Prêt à Calculer Vos Heures ?</h2>
+    <p>Obtenez votre total en moins de 60 secondes, sans inscription ni logiciel payant.</p>
+    <a href="https://mauricettecalcul.fr/">Essayer la Calculette Mauricette</a>
+  </div>
+
+  <h2>Questions Fréquentes</h2>
+
+  <details>
+    <summary>Qu'est-ce que la calculette Mauricette ?</summary>
+    <p>C'est un outil en ligne gratuit qui calcule vos heures de travail, vos heures supplémentaires et votre salaire à partir de votre heure de début et de fin.</p>
+  </details>
+
+  <details>
+    <summary>Comment convertir des minutes en heures décimales ?</summary>
+    <p>Divisez le nombre de minutes par 60. Par exemple, 45 minutes correspondent à 0,75 heure.</p>
+  </details>
+
+  <details>
+    <summary>À partir de combien d'heures les heures supplémentaires commencent-elles ?</summary>
+    <p>Elles commencent après 35 heures de travail par semaine pour un salarié à temps plein, sauf accord collectif différent.</p>
+  </details>
+
+  <details>
+    <summary>Comment sont majorées les heures supplémentaires ?</summary>
+    <p>Les huit premières heures sont majorées de 25 pour cent. Les suivantes sont majorées de 50 pour cent.</p>
+  </details>
+
+  <details>
+    <summary>Le travail de nuit est-il mieux payé ?</summary>
+    <p>Oui, dans la plupart des cas. Le taux de majoration exact dépend de votre convention collective.</p>
+  </details>
+
+  <details>
+    <summary>La calculette Mauricette est-elle gratuite ?</summary>
+    <p>Oui, l'outil est entièrement gratuit et ne nécessite aucune inscription.</p>
+  </details>
+
+  <h2>Conclusion</h2>
+
+  <p>Calculer ses heures de travail ne devrait jamais être compliqué. Connaître le seuil des 35 heures, les taux de majoration et les règles du travail de nuit vous permet de vérifier votre paie avec confiance. La calculette Mauricette rend ce calcul rapide et fiable.</p>
+
+  <p>Que vous soyez salarié, freelance ou responsable RH, prendre l'habitude de vérifier vos heures chaque mois vous évite bien des mauvaises surprises. Un outil simple suffit souvent à éviter une erreur coûteuse.</p>
+
+</main>
+
+</body>
+</html>
